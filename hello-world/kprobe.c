@@ -13,14 +13,14 @@ static void on_sigint(int sig)
 
 int main(void)
 {
-	// 1. Open + load: the verifier checks the BPF code here.
+	// Opening and loading the verifier checks the BPF code here.
 	struct kprobe_bpf *skel = kprobe_bpf__open_and_load();
 	if (!skel) {
 		fprintf(stderr, "Failed to open/load BPF program\n");
 		return 1;
 	}
 
-	// 2. Attach: from now on the kernel runs handle_unlink() on every delete.
+	// attach to kprobe, from now on the kernel runs handle_unlink() on every delete.
 	if (kprobe_bpf__attach(skel)) {
 		fprintf(stderr, "Failed to attach kprobe\n");
 		kprobe_bpf__destroy(skel);
@@ -35,7 +35,7 @@ int main(void)
 	while (!stop)
 		sleep(1);
 
-	// 3. Detach + unload.
+	// detach and unload
 	kprobe_bpf__destroy(skel);
 	return 0;
 }
