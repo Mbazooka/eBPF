@@ -2,6 +2,8 @@
 BPFTOOL ?= bpftool
 ARCH := $(shell uname -m | sed 's/x86_64/x86/; s/aarch64/arm64/')
 
+.PHONY: all clean
+
 all: kprobe
 
 # All kernel type definitions, dumped from the running kernel's BTF info (whether bare metal or VM)
